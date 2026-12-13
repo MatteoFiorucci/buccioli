@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buccioli — Maglieria in angora, Umbria</title>
+  <meta name="description" content="Buccioli, Umbria. Una collezione di quattro maglioni in angora umbra e fibre nobili, lavorati interamente in Italia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 84'%3E%3Cpath d='M10 24C11 15 19 10 24 14C27 17 25.5 24 24.5 31C23 44 22.5 57 21.5 70C33 74 50 72 53 59C56 47 45 39.5 28 40C43 38 50 32 49 23C48 12.5 36 9 24 14M21.5 70C16 69 11 71 12.5 75C14 78 21 76 25 72' fill='none' stroke='%235F6E5A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <a class="skip" href="#collezione">Vai alla collezione</a>
+
+  <!-- ======================= INTESTAZIONE ======================= -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#top" class="brand" id="brandHeader" aria-label="Buccioli, Umbria — inizio pagina"></a>
+      <nav class="nav" id="nav" aria-label="Navigazione principale">
+        <a href="#maison">La Maison</a>
+        <a href="#collezione">Collezione</a>
+        <a href="#savoir-faire">Savoir-faire</a>
+        <a href="#ingegneria">Il filato</a>
+        <a href="#filiera">Filiera</a>
+        <a href="#consulenza" class="nav__cta">Consulenza privata</a>
+      </nav>
+      <div class="header__actions">
+        <button class="wardrobe-btn" id="wardrobeBtn" aria-controls="wardrobe" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0-1.8-1.8M12 5.5v1.7L3 14.5c-.8.6-.4 1.8.6 1.8h16.8c1 0 1.4-1.2.6-1.8L12 7.2"/></svg>
+          <span class="wardrobe-btn__label">Guardaroba</span>
+          <span class="wardrobe-btn__count" id="wardrobeCount" aria-label="capi nel guardaroba">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= GUARDAROBA ======================= -->
+  <div class="drawer-veil" id="drawerVeil" hidden></div>
+  <aside class="drawer" id="wardrobe" aria-label="Il vostro guardaroba" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <p class="eyebrow">Il vostro guardaroba</p>
+        <h2 class="drawer__title">I capi scelti</h2>
+      </div>
+      <button class="drawer__close" id="wardrobeClose" aria-label="Chiudi il guardaroba"><span></span><span></span></button>
+    </div>
+    <div class="drawer__body" id="wardrobeList"></div>
+    <div class="drawer__foot" id="wardrobeFoot"></div>
+  </aside>
+
+  <main id="top">
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow reveal">Maglieria in angora &nbsp;·&nbsp; Umbria</p>
+          <h1 class="hero__title reveal">La morbidezza,<br><em>quando è fatta per restare.</em></h1>
+          <p class="hero__lead reveal">Quattro maglioni in angora umbra, accompagnata da merino extrafine, seta di gelso e cashmere. Filati, lavorati e rimagliati a mano in Italia.</p>
+          <div class="hero__links reveal">
+            <a href="#collezione" class="link-line">Scoprire la collezione</a>
+            <a href="#consulenza" class="link-line link-line--quiet">Consulenza su appuntamento</a>
+          </div>
+        </div>
+        <figure class="hero__plate reveal">
+          <div class="hero__frame">
+            <img id="heroPlate" alt="Il Girocollo Classico in angora, colore bianco, vista frontale">
+          </div>
+          <figcaption><span>Collezione Prima</span><span>Il Girocollo Classico — Bianco</span></figcaption>
+        </figure>
+      </div>
+      <svg class="hero__thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 C 240 80, 320 30, 520 40 S 820 110, 1000 70 S 1300 20, 1440 50" />
+      </svg>
+      <a href="#maison" class="hero__scroll" aria-label="Scorri alla sezione successiva"><span></span></a>
+    </section>
+
+    <!-- ======================= LA MAISON ======================= -->
+    <section class="section maison" id="maison">
+      <div class="container">
+        <div class="maison__grid">
+          <div class="maison__head reveal">
+            <p class="eyebrow">La Maison, l'Origine</p>
+            <h2 class="h2">Un nome, una regione,<br><em>pochi capi.</em></h2>
+          </div>
+          <div class="maison__body">
+            <p class="dropcap reveal">Buccioli è un cognome umbro prima di essere una firma. Appartiene a una terra di colline lente e di pietra chiara, dove il lavoro tessile ha una storia lunga e silenziosa: le tovaglie perugine dei secoli passati, i telai a mano dell'alta valle del Tevere, la maglieria che ancora oggi si fa, con pazienza, nei laboratori tra Perugia e il Trasimeno.</p>
+            <p class="reveal">Da questa eredità nasce una scelta precisa: pochi capi, essenziali nel disegno e assoluti nella materia. Non una collezione che cambia a ogni stagione, ma quattro maglioni pensati per accompagnare chi li indossa per decenni, migliorando con l'uso come accade agli oggetti fatti bene.</p>
+            <p class="reveal">Nessun capo porta stampe né loghi esterni. L'unica firma è un'etichetta tessuta all'interno del collo.</p>
+            <p class="signature reveal">— La famiglia Buccioli</p>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <h3>Quattro modelli</h3>
+            <p>Una collezione breve, in poche varianti di colore, seguita capo per capo dal filo alla consegna.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3>Filiera corta</h3>
+            <p>Angora dell'Umbria, filatura e manifattura italiane. Ogni passaggio ha un nome, un luogo, una data.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3>Per decenni</h3>
+            <p>Mischie calibrate senza fibre sintetiche, costruzioni calate e rimagliate a mano: la durata come prima forma di eleganza.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= COLLEZIONE ======================= -->
+    <section class="section collezione" id="collezione">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Collezione Prima</p>
+          <h2 class="h2">Quattro modelli,<br><em>una sola materia.</em></h2>
+          <p class="section__lead">Il girocollo, due scolli a V e un volume contemporaneo, in bianco e nei toni naturali dell'angora. Ogni modello è disponibile in cinque taglie, dalla XS alla XL: sotto ciascuno trovate le misure di torace, vita, fianchi e lunghezza della manica.</p>
+        </header>
+        <div id="catalogo"></div>
+        <p class="note reveal">Le immagini mostrate sono tavole d'atelier, in attesa dello shooting della collezione. I colori riproducono i lotti di filato campionati.</p>
+      </div>
+    </section>
+
+    <!-- ======================= SAVOIR-FAIRE ======================= -->
+    <section class="section savoir" id="savoir-faire">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Savoir-faire e materie prime</p>
+          <h2 class="h2">Tre mischie nobili,<br><em>una sola regola.</em></h2>
+          <p class="section__lead">L'angora umbra è il cuore di ogni capo. Ciò che cambia è la fibra che la accompagna, scelta per il carattere del modello: il nervo della lana, la luce della seta, il volume del cashmere. Mai una fibra sintetica.</p>
+        </header>
+
+        <div class="blends">
+          <article class="blendcard reveal">
+            <div class="blendcard__bar"><i style="flex:70" class="f-angora"></i><i style="flex:30" class="f-merino"></i></div>
+            <p class="blendcard__pct">70 / 30</p>
+            <h3>Angora umbra <em>e</em> merino extrafine</h3>
+            <p class="blendcard__for">Il Girocollo Classico · Svasato Scollo a V Profondo</p>
+            <p>La merino da 15,8 micron, ritorta a due capi con l'angora, costruisce una trama elastica: trattiene il pelo, restituisce la forma a costine, polsi e scolli. Al tatto resta l'angora: calda, piena, con il suo alone luminoso.</p>
+          </article>
+          <article class="blendcard reveal">
+            <div class="blendcard__bar"><i style="flex:75" class="f-angora"></i><i style="flex:25" class="f-seta"></i></div>
+            <p class="blendcard__pct">75 / 25</p>
+            <h3>Angora umbra <em>e</em> seta di gelso</h3>
+            <p class="blendcard__for">Scollo a V Fino</p>
+            <p>La seta, tra le fibre naturali più tenaci, rinforza il filo senza ispessirlo: per questo basta un quarto. Dona una lucentezza discreta, una caduta fluida e una freschezza gradevole a diretto contatto con la pelle.</p>
+          </article>
+          <article class="blendcard reveal">
+            <div class="blendcard__bar"><i style="flex:60" class="f-angora"></i><i style="flex:30" class="f-cashmere"></i><i style="flex:10" class="f-seta"></i></div>
+            <p class="blendcard__pct">60 / 30 / 10</p>
+            <h3>Angora umbra, cashmere <em>e</em> seta</h3>
+            <p class="blendcard__for">Over Underground</p>
+            <p>Per un volume ampio serve un filo che sostenga sé stesso. Il cashmere dà corpo e una morbidezza densa, la seta tiene il filo compatto e disegna un bordo netto, l'angora resta in superficie a dare calore e luce.</p>
+          </article>
+        </div>
+
+        <div class="flow">
+          <header class="flow__head reveal">
+            <h3 class="subhead">Dalla fibra al capo</h3>
+            <p>Un maglione Buccioli nasce lentamente, in quattro tempi. In ognuno, una misura precisa decide il risultato.</p>
+          </header>
+          <ol class="flow__list">
+            <li class="flow__item reveal">
+              <h4>La fibra</h4>
+              <p>Il pelo d'angora viene pettinato con calma nella stagione della muta, poi scelto a mano: restano soltanto le fibre più lunghe, le sole che non abbandonano il filo.</p>
+              <p class="flow__spec">11–13 micron · fibre oltre i 5 cm</p>
+            </li>
+            <li class="flow__item reveal">
+              <h4>Il filo</h4>
+              <p>In filatura l'angora incontra la sua fibra compagna, nella proporzione stabilita per ciascun modello. Due capi vengono ritorti insieme, con una torsione leggera che trattiene senza irrigidire.</p>
+              <p class="flow__spec">Ritorto a due capi · composizione verificata in laboratorio, entro ± 3%</p>
+            </li>
+            <li class="flow__item reveal">
+              <h4>La maglia</h4>
+              <p>Ogni pannello è lavorato già nella sua forma, diminuendo una maglia alla volta: nulla viene tagliato da un telo, così il capo conserva la sua linea e i suoi bordi restano vivi.</p>
+              <p class="flow__spec">Finezze 7, 12 e 14 · pannelli calati, mai tagliati</p>
+            </li>
+            <li class="flow__item reveal">
+              <h4>La mano</h4>
+              <p>Collo e spalle vengono uniti a mano, maglia su maglia. Seguono un lavaggio delicato, un vapore leggero che apre la fibra e un ultimo sguardo alla luce del giorno.</p>
+              <p class="flow__spec">Rimaglio punto su punto · asciugatura in piano · controllo capo per capo</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= INGEGNERIA TESSILE ======================= -->
+    <section class="section eng" id="ingegneria">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Ingegneria tessile e scienza del filato</p>
+          <h2 class="h2">Ogni percentuale<br><em>ha una ragione.</em></h2>
+          <p class="section__lead">Scegliete una fibra o una mischia per aprirne la scheda tecnica: struttura, misure e motivo della proporzione scelta.</p>
+        </header>
+
+        <div class="explorer reveal">
+          <div class="explorer__tabs">
+            <p class="explorer__group">Le fibre</p>
+            <div class="explorer__list" role="tablist" aria-label="Fibre" id="fiberTabs"></div>
+            <p class="explorer__group">Le mischie dei modelli</p>
+            <div class="explorer__list" role="tablist" aria-label="Mischie" id="blendTabs"></div>
+          </div>
+          <div class="explorer__panel" id="explorerPanel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <h3 class="subhead reveal">Specifiche di filatura</h3>
+        <div class="tech">
+          <article class="tech__card reveal">
+            <svg viewBox="0 0 120 60" class="tech__ill" aria-hidden="true"><path d="M0 30 C 15 10, 25 10, 40 30 S 65 50, 80 30 S 105 10, 120 30"/><path d="M0 30 C 15 50, 25 50, 40 30 S 65 10, 80 30 S 105 50, 120 30"/></svg>
+            <h4>Ritorcitura calibrata a due capi</h4>
+            <p>Due fili singoli, ciascuno con la propria torsione, vengono accoppiati e ritorti in senso opposto. Le due torsioni si bilanciano e il filo resta stabile. Le fibre corte e lisce dell'angora restano chiuse tra i due capi invece di affiorare e staccarsi: si riduce la perdita di pelo e aumenta la compattezza, mentre la mano resta morbida perché nessun filo è stato torto più del necessario.</p>
+          </article>
+          <article class="tech__card reveal">
+            <svg viewBox="0 0 120 60" class="tech__ill" aria-hidden="true"><path d="M5 30 q 7 -18 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0"/></svg>
+            <h4>Memoria elastica</h4>
+            <p>Le fibre di cheratina, come la lana merino e il cashmere, hanno una struttura interna a spirale e un'ondulazione naturale: si allungano sotto sforzo e tornano alla lunghezza iniziale quando lo sforzo cessa. Accanto all'angora, che da sola cederebbe, restituiscono al capo la sua forma dopo ogni indosso, senza deformazioni su gomiti, polsi e scolli. Dove la mischia contiene seta, la forma è affidata anche ai bordi calati e rimagliati.</p>
+          </article>
+          <article class="tech__card reveal">
+            <svg viewBox="0 0 120 60" class="tech__ill" aria-hidden="true"><ellipse cx="60" cy="30" rx="50" ry="20"/><ellipse cx="60" cy="30" rx="30" ry="10"/><circle cx="38" cy="30" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="82" cy="30" r="2"/></svg>
+            <h4>Termoregolazione naturale</h4>
+            <p>Il pelo d'angora è cavo: al suo interno, celle d'aria separate da sottili setti formano un isolante leggerissimo che trattiene il calore del corpo. La merino assorbe il vapore acqueo senza dare sensazione di umido; la seta è liscia e fresca sulla pelle. Insieme creano un microclima costante: caldo nelle giornate fredde, mai soffocante negli ambienti riscaldati.</p>
+          </article>
+        </div>
+
+        <aside class="manifesto reveal" aria-labelledby="manifestoTitle">
+          <div class="manifesto__head">
+            <p class="eyebrow">Manifesto</p>
+            <h3 id="manifestoTitle">Zero sintetici.<br><em>Perché evitiamo poliammide e nylon.</em></h3>
+            <p class="manifesto__lead">Nell'industria, l'angora viene spesso legata con una quota di poliammide, nylon o acrilico: costano poco e rendono il filo più facile da lavorare. Abbiamo scelto di non farlo.</p>
+          </div>
+          <ul class="manifesto__list">
+            <li><strong>Traspirabilità</strong>Le fibre sintetiche non assorbono il vapore e interrompono lo scambio naturale tra pelle e ambiente che rende le fibre proteiche così confortevoli.</li>
+            <li><strong>Elettricità statica</strong>Accumulano cariche che attirano polvere e pelucchi e fanno aderire il capo alla pelle.</li>
+            <li><strong>Pilling</strong>Sono più resistenti delle fibre naturali: quando si forma un pallino, la fibra sintetica lo tiene ancorato alla superficie invece di lasciarlo cadere, e il capo invecchia più in fretta.</li>
+            <li><strong>Microplastiche</strong>A ogni lavaggio rilasciano frammenti che raggiungono le acque e non si degradano.</li>
+            <li><strong>Purezza nel tempo</strong>Una mischia di sole fibre naturali resta biodegradabile e conserva negli anni la propria mano. Un filo con sintetici no.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= FILIERA & CERTIFICAZIONI ======================= -->
+    <section class="section filiera" id="filiera">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Filiera corta, lavorazione 100% italiana</p>
+          <h2 class="h2">Dall'Umbria<br><em>al vostro armadio.</em></h2>
+          <p class="section__lead">Ogni fase di trasformazione avviene in Italia. Della materia prima diciamo con precisione da dove viene: l'angora è umbra, la seta di gelso italiana, mentre merino e cashmere, che in Italia non si allevano, arrivano dai loro territori d'origine e vengono filati qui. Selezionate un passaggio per conoscerlo da vicino.</p>
+        </header>
+
+        <div class="journey reveal" id="journey">
+          <div class="journey__line" role="tablist" aria-label="Il percorso del capo" id="journeyTabs"></div>
+          <div class="journey__detail" id="journeyDetail" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <h3 class="subhead reveal" id="certificazioni">Certificazioni e conformità</h3>
+        <div class="certbox">
+          <article class="certbox__item reveal">
+            <span class="tag tag--on">Applicato</span>
+            <h4>Tracciabilità d'origine</h4>
+            <p>Tutte le fasi di trasformazione in Italia, documentate lotto per lotto. Indicazione d'origine conforme alla normativa doganale dell'Unione e all'art. 16 del D.L. 135/2009.</p>
+            <p class="certbox__next">In programma: certificazione di parte terza “100% Made in Italy”.</p>
+          </article>
+          <article class="certbox__item reveal">
+            <span class="tag tag--on">Applicato</span>
+            <h4>Benessere animale e pettinatura non invasiva</h4>
+            <p>Protocollo interno: raccolta solo per pettinatura o tosatura, nessuno strappo, visite dirette agli allevamenti e dichiarazione scritta dell'allevatore per ogni lotto.</p>
+            <p class="certbox__next">In programma: audit veterinario indipendente annuale, RWS per la merino e Good Cashmere Standard per il cashmere.</p>
+          </article>
+          <article class="certbox__item reveal">
+            <span class="tag">In programma</span>
+            <h4>OEKO-TEX® STANDARD 100</h4>
+            <p>Certificazione dell'assenza di sostanze nocive sul filato e sul capo finito. Fino al rilascio garantiamo la conformità REACH (Reg. CE 1907/2006) con le dichiarazioni di filatura e tintoria.</p>
+            <p class="certbox__next">Il marchio comparirà solo a certificazione ottenuta.</p>
+          </article>
+          <article class="certbox__item reveal">
+            <span class="tag tag--on">Applicato</span>
+            <h4>Etichettatura di composizione verificata</h4>
+            <p>Composizione dichiarata secondo il Regolamento (UE) n. 1007/2011 e verificata da un laboratorio accreditato su campioni di ogni lotto, insieme alle prove di pilling, stabilità dimensionale e solidità del colore.</p>
+            <p class="certbox__next">Prove secondo UNI EN ISO 12945-2, UNI EN ISO 5077 e serie ISO 105.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CURA ======================= -->
+    <section class="section cura">
+      <div class="container cura__grid">
+        <header class="reveal">
+          <p class="eyebrow">La cura</p>
+          <h2 class="h2">Perché duri <em>decenni.</em></h2>
+        </header>
+        <ul class="cura__list reveal">
+          <li><span>Lavare</span>a mano, in acqua fredda, con un sapone neutro per lana e seta. Senza strofinare.</li>
+          <li><span>Asciugare</span>in piano, su un telo di spugna, lontano da fonti di calore e dalla luce diretta.</li>
+          <li><span>Riporre</span>sempre piegato, mai appeso, nella sacca in cotone che accompagna il capo.</li>
+          <li><span>Arieggiare</span>dopo l'uso: spesso basta questo, al posto del lavaggio.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= CONSULENZA PRIVATA ======================= -->
+    <section class="section consult" id="consulenza">
+      <div class="container consult__grid">
+        <header class="consult__head reveal">
+          <p class="eyebrow">Su appuntamento</p>
+          <h2 class="h2">Consulenza privata<br><em>e visione della collezione.</em></h2>
+          <p class="section__lead">Un incontro riservato con il fondatore per scegliere modello, mischia e taglia, o per vedere la collezione in privato. Nel nostro atelier in Umbria, presso di voi, oppure in video-consulenza.</p>
+          <ul class="consult__modes">
+            <li>Atelier in Umbria</li>
+            <li>Presso il cliente</li>
+            <li>Video-consulenza privata</li>
+          </ul>
+        </header>
+
+        <div class="consult__body reveal">
+          <form class="form" id="consultForm" novalidate>
+            <label class="field"><span>Nome e cognome</span><input name="nome" required autocomplete="name"></label>
+            <label class="field"><span>Email o recapito telefonico</span><input name="recapito" required autocomplete="email"></label>
+
+            <fieldset class="choice field--wide">
+              <legend>Tipologia di richiesta</legend>
+              <label class="choice__opt"><input type="radio" name="tipo" value="Scelta del modello e della mischia" checked><span>Scelta del modello e della mischia</span></label>
+              <label class="choice__opt"><input type="radio" name="tipo" value="Visione privata della collezione"><span>Visione privata della collezione</span></label>
+            </fieldset>
+
+            <fieldset class="choice choice--inline field--wide">
+              <legend>Preferenza di contatto</legend>
+              <label class="choice__opt"><input type="radio" name="modo" value="In presenza" checked><span>In presenza</span></label>
+              <label class="choice__opt"><input type="radio" name="modo" value="Video-appuntamento"><span>Video-appuntamento</span></label>
+            </fieldset>
+
+            <label class="field" id="luogoField"><span>Luogo dell'incontro</span>
+              <select name="luogo"><option>Atelier in Umbria</option><option>Presso il cliente</option></select>
+            </label>
+            <label class="field"><span>Modello di interesse</span>
+              <select name="modello" id="formModel"></select>
+            </label>
+            <label class="field field--wide"><span>Messaggio</span><textarea name="messaggio" id="formMessage" rows="4" placeholder="Disponibilità, taglia, desideri particolari…"></textarea></label>
+            <div class="form__foot field--wide">
+              <button type="submit" class="btn btn--solid">Richiedere l'appuntamento</button>
+              <p class="form__msg" id="formMsg" role="status"></p>
+            </div>
+          </form>
+          <div class="confirm" id="consultConfirm" hidden tabindex="-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand" id="brandFooter"></div>
+        <div class="footer__cols">
+          <div>
+            <h4>Maison</h4>
+            <a href="#maison">L'origine</a>
+            <a href="#savoir-faire">Savoir-faire</a>
+            <a href="#filiera">Filiera</a>
+          </div>
+          <div>
+            <h4>Collezione</h4>
+            <a href="#m-girocollo">Il Girocollo Classico</a>
+            <a href="#m-vfine">Scollo a V Fino</a>
+            <a href="#m-vprofondo">Svasato Scollo a V Profondo</a>
+            <a href="#m-over">Over Underground</a>
+          </div>
+          <div>
+            <h4>Informazioni</h4>
+            <a href="#ingegneria">Il filato</a>
+            <a href="#certificazioni">Certificazioni</a>
+          </div>
+          <div>
+            <h4>Atelier</h4>
+            <p>Umbria, Italia<br>Su appuntamento</p>
+            <a href="#consulenza">Consulenza privata</a>
+            <a href="mailto:atelier@buccioli.it">atelier@buccioli.it</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Buccioli. Angora d'Umbria, lavorata in Italia.</p>
+        <p>Dati societari &nbsp;·&nbsp; Privacy &nbsp;·&nbsp; Cookie</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/plates.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
