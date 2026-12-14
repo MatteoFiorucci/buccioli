@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buccioli — Angora knitwear, Umbria</title>
+  <meta name="description" content="Buccioli, Umbria. A collection of four sweaters in Umbrian angora and noble fibres, made entirely in Italy.">
+  <link rel="alternate" hreflang="it" href="https://matteofiorucci.github.io/buccioli/">
+  <link rel="alternate" hreflang="en" href="https://matteofiorucci.github.io/buccioli/en/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 84'%3E%3Cpath d='M10 24C11 15 19 10 24 14C27 17 25.5 24 24.5 31C23 44 22.5 57 21.5 70C33 74 50 72 53 59C56 47 45 39.5 28 40C43 38 50 32 49 23C48 12.5 36 9 24 14M21.5 70C16 69 11 71 12.5 75C14 78 21 76 25 72' fill='none' stroke='%235F6E5A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <a class="skip" href="#collezione">Skip to the collection</a>
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#top" class="brand" id="brandHeader" aria-label="Buccioli, Umbria — top of page"></a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#maison">The Maison</a>
+        <a href="#collezione">Collection</a>
+        <a href="#savoir-faire">Savoir-faire</a>
+        <a href="#ingegneria">The yarn</a>
+        <a href="#filiera">Supply chain</a>
+        <a href="#consulenza" class="nav__cta">Private consultation</a>
+      </nav>
+      <div class="header__actions">
+        <p class="lang" aria-label="Language · Lingua">
+          <a href="../index.html" hreflang="it" lang="it" data-lang-switch aria-label="Versione italiana">IT</a>
+          <span aria-current="true" lang="en">EN</span>
+        </p>
+        <button class="wardrobe-btn" id="wardrobeBtn" aria-controls="wardrobe" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a1.8 1.8 0 1 0-1.8-1.8M12 5.5v1.7L3 14.5c-.8.6-.4 1.8.6 1.8h16.8c1 0 1.4-1.2.6-1.8L12 7.2"/></svg>
+          <span class="wardrobe-btn__label">Wardrobe</span>
+          <span class="wardrobe-btn__count" id="wardrobeCount" aria-label="pieces in the wardrobe">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Open the menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= WARDROBE ======================= -->
+  <div class="drawer-veil" id="drawerVeil" hidden></div>
+  <aside class="drawer" id="wardrobe" aria-label="Your wardrobe" aria-hidden="true">
+    <div class="drawer__head">
+      <div>
+        <p class="eyebrow">Your wardrobe</p>
+        <h2 class="drawer__title">Selected pieces</h2>
+      </div>
+      <button class="drawer__close" id="wardrobeClose" aria-label="Close the wardrobe"><span></span><span></span></button>
+    </div>
+    <div class="drawer__body" id="wardrobeList"></div>
+    <div class="drawer__foot" id="wardrobeFoot"></div>
+  </aside>
+
+  <main id="top">
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow reveal">Angora knitwear &nbsp;·&nbsp; Umbria</p>
+          <h1 class="hero__title reveal">Softness,<br><em>when it is made to last.</em></h1>
+          <p class="hero__lead reveal">Four sweaters in Umbrian angora, paired with extra-fine merino, mulberry silk and cashmere. Spun, knitted and hand-linked in Italy.</p>
+          <div class="hero__links reveal">
+            <a href="#collezione" class="link-line">Discover the collection</a>
+            <a href="#consulenza" class="link-line link-line--quiet">Consultation by appointment</a>
+          </div>
+        </div>
+        <figure class="hero__plate reveal">
+          <div class="hero__frame">
+            <img id="heroPlate" alt="The Classic Crewneck in angora, white, front view">
+          </div>
+          <figcaption><span>Collection One</span><span>The Classic Crewneck — White</span></figcaption>
+        </figure>
+      </div>
+      <svg class="hero__thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 C 240 80, 320 30, 520 40 S 820 110, 1000 70 S 1300 20, 1440 50" />
+      </svg>
+      <a href="#maison" class="hero__scroll" aria-label="Scroll to the next section"><span></span></a>
+    </section>
+
+    <!-- ======================= THE MAISON ======================= -->
+    <section class="section maison" id="maison">
+      <div class="container">
+        <div class="maison__grid">
+          <div class="maison__head reveal">
+            <p class="eyebrow">The Maison, the Origin</p>
+            <h2 class="h2">One name, one region,<br><em>few pieces.</em></h2>
+          </div>
+          <div class="maison__body">
+            <p class="dropcap reveal">Buccioli is an Umbrian surname before it is a signature. It belongs to a land of slow hills and pale stone, where textile work has a long and quiet history: the Perugian tablecloths of past centuries, the hand looms of the upper Tiber valley, the knitwear still made today, with patience, in the workshops between Perugia and Lake Trasimeno.</p>
+            <p class="reveal">From this heritage comes a precise choice: few pieces, essential in design and absolute in material. Not a collection that changes every season, but four sweaters made to accompany those who wear them for decades, improving with use as well-made things do.</p>
+            <p class="reveal">No piece carries prints or external logos. The only signature is a woven label inside the neck.</p>
+            <p class="signature reveal">— The Buccioli family</p>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <h3>Four models</h3>
+            <p>A short collection, in a few colour variants, followed piece by piece from the yarn to delivery.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3>Short supply chain</h3>
+            <p>Angora from Umbria, Italian spinning and manufacturing. Every step has a name, a place, a date.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3>For decades</h3>
+            <p>Carefully calibrated blends with no synthetic fibres, fully fashioned and hand-linked construction: durability as the first form of elegance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= COLLECTION ======================= -->
+    <section class="section collezione" id="collezione">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Collection One</p>
+          <h2 class="h2">Four models,<br><em>one single material.</em></h2>
+          <p class="section__lead">The crewneck, two V-necks and a contemporary volume, in white and in the natural tones of angora. Each model comes in five sizes, from XS to XL: below each one you will find chest, waist, hip and sleeve measurements.</p>
+        </header>
+        <div id="catalogo"></div>
+        <p class="note reveal">The images shown are atelier plates, pending the photo shoot of the collection. The colours reproduce the sampled yarn lots.</p>
+      </div>
+    </section>
+
+    <!-- ======================= SAVOIR-FAIRE ======================= -->
+    <section class="section savoir" id="savoir-faire">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Savoir-faire and raw materials</p>
+          <h2 class="h2">Three noble blends,<br><em>one single rule.</em></h2>
+          <p class="section__lead">Umbrian angora is the heart of every piece. What changes is the fibre that accompanies it, chosen for the character of the model: the spring of wool, the light of silk, the volume of cashmere. Never a synthetic fibre.</p>
+        </header>
+
+        <div class="blends">
+          <article class="blendcard reveal">
+            <div class="blendcard__bar"><i style="flex:70" class="f-angora"></i><i style="flex:30" class="f-merino"></i></div>
+            <p class="blendcard__pct">70 / 30</p>
+            <h3>Umbrian angora <em>and</em> extra-fine merino</h3>
+            <p class="blendcard__for">The Classic Crewneck · The Flared Deep V-Neck</p>
+            <p>Merino at 15.8 micron, plied with the angora, builds an elastic structure: it holds the hair in place and restores the shape of ribs, cuffs and necklines. To the touch, angora remains: warm, full, with its luminous halo.</p>
+          </article>
+          <article class="blendcard reveal">
+            <div class="blendcard__bar"><i style="flex:75" class="f-angora"></i><i style="flex:25" class="f-seta"></i></div>
+            <p class="blendcard__pct">75 / 25</p>
+            <h3>Umbrian angora <em>and</em> mulberry silk</h3>
+            <p class="blendcard__for">The Fine V-Neck</p>
+            <p>Silk, among the most tenacious natural fibres, strengthens the yarn without thickening it: that is why a quarter is enough. It gives a discreet lustre, a fluid drape and a pleasant coolness directly against the skin.</p>
+          </article>
+          <article class="blendcard reveal">
+            <div class="blendcard__bar"><i style="flex:60" class="f-angora"></i><i style="flex:30" class="f-cashmere"></i><i style="flex:10" class="f-seta"></i></div>
+            <p class="blendcard__pct">60 / 30 / 10</p>
+            <h3>Umbrian angora, cashmere <em>and</em> silk</h3>
+            <p class="blendcard__for">Over Underground</p>
+            <p>An ample volume needs a yarn that supports itself. Cashmere gives body and a dense softness, silk keeps the yarn compact and draws a clean edge, angora stays on the surface to give warmth and light.</p>
+          </article>
+        </div>
+
+        <div class="flow">
+          <header class="flow__head reveal">
+            <h3 class="subhead">From fibre to garment</h3>
+            <p>A Buccioli sweater comes into being slowly, in four stages. In each, a precise measure decides the result.</p>
+          </header>
+          <ol class="flow__list">
+            <li class="flow__item reveal">
+              <h4>The fibre</h4>
+              <p>The angora hair is combed unhurriedly in the moulting season, then sorted by hand: only the longest fibres remain, the only ones that do not leave the yarn.</p>
+              <p class="flow__spec">11–13 micron · fibres above 5 cm</p>
+            </li>
+            <li class="flow__item reveal">
+              <h4>The yarn</h4>
+              <p>At the spinning mill, angora meets its companion fibre, in the proportion set for each model. Two plies are twisted together, with a light twist that holds without stiffening.</p>
+              <p class="flow__spec">Two-ply · composition verified in the laboratory, within ± 3%</p>
+            </li>
+            <li class="flow__item reveal">
+              <h4>The knit</h4>
+              <p>Each panel is knitted already in its shape, decreasing one stitch at a time: nothing is cut from a length of fabric, so the garment keeps its line and its edges stay alive.</p>
+              <p class="flow__spec">Gauges 7, 12 and 14 · fully fashioned panels, never cut</p>
+            </li>
+            <li class="flow__item reveal">
+              <h4>The hand</h4>
+              <p>Neck and shoulders are joined by hand, stitch by stitch. Then come a gentle wash, a light steam that opens the fibre and a final look in daylight.</p>
+              <p class="flow__spec">Stitch-by-stitch linking · flat drying · piece-by-piece inspection</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TEXTILE ENGINEERING ======================= -->
+    <section class="section eng" id="ingegneria">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Textile engineering and yarn science</p>
+          <h2 class="h2">Every percentage<br><em>has a reason.</em></h2>
+          <p class="section__lead">Choose a fibre or a blend to open its technical sheet: structure, measurements and the reason for the chosen proportion.</p>
+        </header>
+
+        <div class="explorer reveal">
+          <div class="explorer__tabs">
+            <p class="explorer__group">The fibres</p>
+            <div class="explorer__list" role="tablist" aria-label="Fibres" id="fiberTabs"></div>
+            <p class="explorer__group">The blends of the models</p>
+            <div class="explorer__list" role="tablist" aria-label="Blends" id="blendTabs"></div>
+          </div>
+          <div class="explorer__panel" id="explorerPanel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <h3 class="subhead reveal">Spinning specifications</h3>
+        <div class="tech">
+          <article class="tech__card reveal">
+            <svg viewBox="0 0 120 60" class="tech__ill" aria-hidden="true"><path d="M0 30 C 15 10, 25 10, 40 30 S 65 50, 80 30 S 105 10, 120 30"/><path d="M0 30 C 15 50, 25 50, 40 30 S 65 10, 80 30 S 105 50, 120 30"/></svg>
+            <h4>Calibrated two-ply twisting</h4>
+            <p>Two single yarns, each with its own twist, are paired and twisted in the opposite direction. The two twists balance each other and the yarn stays stable. The short, smooth angora fibres stay locked between the two plies instead of surfacing and coming away: shedding is reduced and compactness increases, while the hand stays soft because no yarn has been twisted more than necessary.</p>
+          </article>
+          <article class="tech__card reveal">
+            <svg viewBox="0 0 120 60" class="tech__ill" aria-hidden="true"><path d="M5 30 q 7 -18 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0 t 14 0"/></svg>
+            <h4>Elastic memory</h4>
+            <p>Keratin fibres, such as merino wool and cashmere, have a spiral internal structure and a natural crimp: they stretch under strain and return to their original length when the strain ends. Alongside angora, which on its own would give way, they restore the garment's shape after every wear, with no deformation at elbows, cuffs and necklines. Where the blend contains silk, the shape is also entrusted to the fashioned, hand-linked edges.</p>
+          </article>
+          <article class="tech__card reveal">
+            <svg viewBox="0 0 120 60" class="tech__ill" aria-hidden="true"><ellipse cx="60" cy="30" rx="50" ry="20"/><ellipse cx="60" cy="30" rx="30" ry="10"/><circle cx="38" cy="30" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="82" cy="30" r="2"/></svg>
+            <h4>Natural thermoregulation</h4>
+            <p>Angora hair is hollow: inside it, air cells separated by fine septa form an extremely light insulator that retains body heat. Merino absorbs water vapour without feeling damp; silk is smooth and cool on the skin. Together they create a constant microclimate: warm on cold days, never stifling in heated rooms.</p>
+          </article>
+        </div>
+
+        <aside class="manifesto reveal" aria-labelledby="manifestoTitle">
+          <div class="manifesto__head">
+            <p class="eyebrow">Manifesto</p>
+            <h3 id="manifestoTitle">Zero synthetics.<br><em>Why we avoid polyamide and nylon.</em></h3>
+            <p class="manifesto__lead">In the industry, angora is often bound with a share of polyamide, nylon or acrylic: they are cheap and make the yarn easier to work. We have chosen not to.</p>
+          </div>
+          <ul class="manifesto__list">
+            <li><strong>Breathability</strong>Synthetic fibres do not absorb vapour and interrupt the natural exchange between skin and environment that makes protein fibres so comfortable.</li>
+            <li><strong>Static electricity</strong>They build up charges that attract dust and lint and make the garment cling to the skin.</li>
+            <li><strong>Pilling</strong>They are stronger than natural fibres: when a pill forms, the synthetic fibre keeps it anchored to the surface instead of letting it fall away, and the garment ages faster.</li>
+            <li><strong>Microplastics</strong>With every wash they release fragments that reach the water and do not degrade.</li>
+            <li><strong>Purity over time</strong>A blend of natural fibres alone stays biodegradable and keeps its hand over the years. A yarn with synthetics does not.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= SUPPLY CHAIN & CERTIFICATIONS ======================= -->
+    <section class="section filiera" id="filiera">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Short supply chain, 100% Italian craftsmanship</p>
+          <h2 class="h2">From Umbria<br><em>to your wardrobe.</em></h2>
+          <p class="section__lead">Every stage of processing takes place in Italy. We state precisely where the raw material comes from: the angora is Umbrian, the mulberry silk Italian, while merino and cashmere, which are not raised in Italy, come from their regions of origin and are spun here. Select a step to see it up close.</p>
+        </header>
+
+        <div class="journey reveal" id="journey">
+          <div class="journey__line" role="tablist" aria-label="The journey of the garment" id="journeyTabs"></div>
+          <div class="journey__detail" id="journeyDetail" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <h3 class="subhead reveal" id="certificazioni">Certifications and compliance</h3>
+        <div class="certbox">
+          <article class="certbox__item reveal">
+            <span class="tag tag--on">In place</span>
+            <h4>Traceability of origin</h4>
+            <p>All processing stages in Italy, documented lot by lot. Indication of origin compliant with EU customs legislation and with Art. 16 of Italian Decree-Law 135/2009.</p>
+            <p class="certbox__next">Planned: third-party “100% Made in Italy” certification.</p>
+          </article>
+          <article class="certbox__item reveal">
+            <span class="tag tag--on">In place</span>
+            <h4>Animal welfare and non-invasive combing</h4>
+            <p>Internal protocol: harvesting only by combing or shearing, no plucking, direct visits to the farms and a written declaration from the breeder for every lot.</p>
+            <p class="certbox__next">Planned: annual independent veterinary audit, RWS for merino and the Good Cashmere Standard for cashmere.</p>
+          </article>
+          <article class="certbox__item reveal">
+            <span class="tag">Planned</span>
+            <h4>OEKO-TEX® STANDARD 100</h4>
+            <p>Certification of the absence of harmful substances in the yarn and the finished garment. Until it is issued, we guarantee REACH compliance (Reg. EC 1907/2006) with the declarations of the spinning and dyeing mills.</p>
+            <p class="certbox__next">The label will appear only once certification has been obtained.</p>
+          </article>
+          <article class="certbox__item reveal">
+            <span class="tag tag--on">In place</span>
+            <h4>Verified composition labelling</h4>
+            <p>Composition declared according to Regulation (EU) No 1007/2011 and verified by an accredited laboratory on samples from every lot, together with tests for pilling, dimensional stability and colour fastness.</p>
+            <p class="certbox__next">Tests according to UNI EN ISO 12945-2, UNI EN ISO 5077 and the ISO 105 series.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CARE ======================= -->
+    <section class="section cura">
+      <div class="container cura__grid">
+        <header class="reveal">
+          <p class="eyebrow">Care</p>
+          <h2 class="h2">So that it lasts <em>for decades.</em></h2>
+        </header>
+        <ul class="cura__list reveal">
+          <li><span>Wash</span>by hand, in cold water, with a neutral soap for wool and silk. Without rubbing.</li>
+          <li><span>Dry</span>flat, on a terry towel, away from heat sources and direct light.</li>
+          <li><span>Store</span>always folded, never hung, in the cotton bag that comes with the garment.</li>
+          <li><span>Air</span>after wearing: often this is enough, instead of washing.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= PRIVATE CONSULTATION ======================= -->
+    <section class="section consult" id="consulenza">
+      <div class="container consult__grid">
+        <header class="consult__head reveal">
+          <p class="eyebrow">By appointment</p>
+          <h2 class="h2">Private consultation<br><em>and viewing of the collection.</em></h2>
+          <p class="section__lead">A private meeting with the founder to choose model, blend and size, or to view the collection in private. In our atelier in Umbria, at your location, or by video consultation.</p>
+          <ul class="consult__modes">
+            <li>Atelier in Umbria</li>
+            <li>At your location</li>
+            <li>Private video consultation</li>
+          </ul>
+        </header>
+
+        <div class="consult__body reveal">
+          <form class="form" id="consultForm" novalidate>
+            <label class="field"><span>Full name</span><input name="nome" required autocomplete="name"></label>
+            <label class="field"><span>Email or telephone number</span><input name="recapito" required autocomplete="email"></label>
+
+            <fieldset class="choice field--wide">
+              <legend>Type of request</legend>
+              <label class="choice__opt"><input type="radio" name="tipo" value="Choice of model and blend" checked><span>Choice of model and blend</span></label>
+              <label class="choice__opt"><input type="radio" name="tipo" value="Private viewing of the collection"><span>Private viewing of the collection</span></label>
+            </fieldset>
+
+            <fieldset class="choice choice--inline field--wide">
+              <legend>Contact preference</legend>
+              <label class="choice__opt"><input type="radio" name="modo" value="In person" checked><span>In person</span></label>
+              <label class="choice__opt"><input type="radio" name="modo" value="Video appointment"><span>Video appointment</span></label>
+            </fieldset>
+
+            <label class="field" id="luogoField"><span>Meeting place</span>
+              <select name="luogo"><option>Atelier in Umbria</option><option>At my location</option></select>
+            </label>
+            <label class="field"><span>Model of interest</span>
+              <select name="modello" id="formModel"></select>
+            </label>
+            <label class="field field--wide"><span>Message</span><textarea name="messaggio" id="formMessage" rows="4" placeholder="Availability, size, special requests…"></textarea></label>
+            <div class="form__foot field--wide">
+              <button type="submit" class="btn btn--solid">Request an appointment</button>
+              <p class="form__msg" id="formMsg" role="status"></p>
+            </div>
+          </form>
+          <div class="confirm" id="consultConfirm" hidden tabindex="-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand" id="brandFooter"></div>
+        <div class="footer__cols">
+          <div>
+            <h4>Maison</h4>
+            <a href="#maison">The origin</a>
+            <a href="#savoir-faire">Savoir-faire</a>
+            <a href="#filiera">Supply chain</a>
+          </div>
+          <div>
+            <h4>Collection</h4>
+            <a href="#m-girocollo">The Classic Crewneck</a>
+            <a href="#m-vfine">The Fine V-Neck</a>
+            <a href="#m-vprofondo">The Flared Deep V-Neck</a>
+            <a href="#m-over">Over Underground</a>
+          </div>
+          <div>
+            <h4>Information</h4>
+            <a href="#ingegneria">The yarn</a>
+            <a href="#certificazioni">Certifications</a>
+          </div>
+          <div>
+            <h4>Atelier</h4>
+            <p>Umbria, Italy<br>By appointment</p>
+            <a href="#consulenza">Private consultation</a>
+            <a href="mailto:atelier@buccioli.it">atelier@buccioli.it</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Buccioli. Angora from Umbria, crafted in Italy.</p>
+        <p>Company details &nbsp;·&nbsp; Privacy &nbsp;·&nbsp; Cookies</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/plates.js"></script>
+  <script src="../js/logos.js"></script>
+  <script src="../js/i18n-en.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

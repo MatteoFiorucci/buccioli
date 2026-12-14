@@ -7,6 +7,8 @@ index.html        struttura e testi
 css/style.css     stile: bianco, beige caldo, verde salvia caldo · Fraunces + Mulish
 js/plates.js      tavole d'atelier SVG per modello, colore e vista (in attesa delle foto)
 js/logos.js       il logo: la B a tratto continuo e il nome BUCCIOLI
+js/i18n-en.js     testi in inglese (catalogo, fibre, filiera, messaggi)
+en/index.html     la pagina in inglese
 js/main.js        catalogo, taglie con tabella misure, guardaroba, schede delle fibre,
                   percorso della filiera, consulenza privata
 ```
@@ -37,3 +39,10 @@ I colori senza fotografie mostrano le tavole. A shooting completato, rimuovere l
 - Passaporto NFC e sartoria su misura in 15 giorni sono stati tolti l'8 dicembre 2026; la versione precedente è nella cartella «sito Buccioli - copia 8 dic 2026» sulla Scrivania.
 - Certificazioni «In programma» (OEKO-TEX, RWS, Good Cashmere Standard, audit veterinario, 100% Made in Italy) da non presentare come ottenute prima del rilascio.
 - Origine delle fibre: merino e cashmere non sono di origine italiana; la seta di gelso italiana è disponibile in quantità molto limitate: verificarne la fornitura.
+
+## Lingue
+
+Il sito è in italiano (`index.html`) e in inglese (`en/index.html`), con il selettore IT · EN nell'intestazione. Cambiando lingua si resta nella stessa sezione.
+
+- I testi fissi della pagina sono in `index.html` e `en/index.html`: una modifica va fatta in entrambi i file.
+- I testi generati dagli script (schede dei modelli, fibre, filiera, guardaroba, conferma della consulenza) sono in italiano in `js/main.js` e in inglese in `js/i18n-en.js`.

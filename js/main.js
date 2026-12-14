@@ -168,9 +168,55 @@ const JOURNEY = [
 ];
 
 /* ---------------------------------------------------------------------------
+   Lingua. La pagina inglese (en/index.html) carica js/i18n-en.js, che
+   fornisce i testi in inglese; qui restano quelli italiani.
+--------------------------------------------------------------------------- */
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'it';
+const EN = LANG === 'en' ? window.I18N_EN : null;
+
+const T = {
+  sizesCaption: 'Misure del corpo, in centimetri',
+  size: 'Taglia',
+  sizesNote: "La manica si misura dalla spalla al polso. Tra due taglie, l'atelier vi aiuta a scegliere in consulenza.",
+  carousel: 'carosello', gallery: 'Galleria', image: 'immagine', of: 'di',
+  prevImage: 'Immagine precedente', nextImage: 'Immagine successiva', pickImage: 'Seleziona immagine', show: 'Mostra',
+  blendSheet: 'Scheda tecnica della mischia', vat: 'IVA inclusa', color: 'Colore',
+  addToWardrobe: 'Aggiungi al guardaroba', pickSizeFirst: 'Scegliete prima una taglia.',
+  added: 'Aggiunto al vostro guardaroba.', already: 'Questo capo è già nel vostro guardaroba.', seeWardrobe: 'Vedere il guardaroba',
+  wardrobeEmpty: 'Il vostro guardaroba è ancora vuoto.', discover: 'Scoprire la collezione',
+  remove: 'Togliere', removeLabel: (n) => `Togliere ${n} dal guardaroba`,
+  total: 'Valore complessivo', continueConsult: 'Proseguire con una consulenza privata',
+  wardrobeNote: "Il guardaroba conserva la vostra selezione su questo dispositivo. Ogni capo viene confermato personalmente dall'atelier, insieme a taglia, colore e tempi di consegna.",
+  wardrobeMsg: 'Capi nel mio guardaroba:', sizeLower: 'taglia',
+  fiberSheet: 'Scheda tecnica della fibra', roleInBlend: 'Ruolo nella mischia', inCollection: 'Nella collezione',
+  whyProportion: 'Perché questa proporzione', labelComposition: 'Composizione in etichetta',
+  chooseTogether: 'Da scegliere insieme',
+  invalid: 'Vi preghiamo di indicare il vostro nome e un indirizzo email o un numero di telefono validi.',
+  sending: 'Invio in corso…',
+  sendError: 'Non è stato possibile inviare la richiesta. Vi preghiamo di scriverci a atelier@buccioli.it.',
+  whereVideo: 'la video-consulenza privata', whereClient: "l'incontro presso di voi", whereAtelier: 'la vostra visita in atelier, in Umbria',
+  prepModel: (m) => ` Prepareremo per l'occasione ${m}, con i campioni di filato delle tre mischie.`,
+  prepNone: " Prepareremo per l'occasione i campioni di filato delle tre mischie.",
+  received: 'Richiesta ricevuta', thanks: (n) => `Grazie, ${n}.`,
+  confirmText: (tipo, where, model) => `La vostra richiesta, <em>${tipo}</em>, è stata affidata personalmente all'atelier. Vi contatteremo entro due giorni lavorativi per concordare ${where}, nel momento a voi più comodo.${model}`,
+  sign: 'Con i nostri saluti,<br>— Buccioli, Umbria', another: "Inviare un'altra richiesta",
+  openMenu: 'Apri il menu', closeMenu: 'Chiudi il menu',
+  eur: (n) => '€ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'),
+};
+
+if (EN) {
+  Object.assign(T, EN.ui);
+  COLLECTION.forEach((m) => Object.assign(m, EN.collection[m.id]));
+  Object.entries(EN.fibers).forEach(([k, f]) => Object.assign(FIBERS[k], f));
+  Object.entries(EN.blends).forEach(([k, why]) => { BLENDS[k].why = why; });
+  EN.journey.forEach((st, i) => Object.assign(JOURNEY[i], st));
+  Object.assign(MEASURE_LABELS, EN.measures);
+}
+
+/* ---------------------------------------------------------------------------
    Utilità
 --------------------------------------------------------------------------- */
-const eur = (n) => '€ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const eur = (n) => T.eur(n);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const byId = (id) => COLLECTION.find((m) => m.id === id);
@@ -197,13 +243,13 @@ function sizeTable(m) {
   return `
     <div class="sizes">
       <table class="sizes__table">
-        <caption>Misure del corpo, in centimetri</caption>
-        <thead><tr><th scope="col">Taglia</th>${keys.map((k) => `<th scope="col">${MEASURE_LABELS[k]}</th>`).join('')}</tr></thead>
+        <caption>${T.sizesCaption}</caption>
+        <thead><tr><th scope="col">${T.size}</th>${keys.map((k) => `<th scope="col">${MEASURE_LABELS[k]}</th>`).join('')}</tr></thead>
         <tbody>
           ${SIZES.map((sz, i) => `<tr data-size="${sz}"><th scope="row">${sz}</th>${keys.map((k) => `<td>${chart[k][i]}</td>`).join('')}</tr>`).join('')}
         </tbody>
       </table>
-      <p class="sizes__note">${m.fitNote ? m.fitNote + ' ' : ''}La manica si misura dalla spalla al polso. Tra due taglie, l'atelier vi aiuta a scegliere in consulenza.</p>
+      <p class="sizes__note">${m.fitNote ? m.fitNote + ' ' : ''}${T.sizesNote}</p>
     </div>`;
 }
 
@@ -241,23 +287,23 @@ class Gallery {
     const imgs = imagesFor(m, this.color);
     const cname = colorName(this.color);
     this.root.innerHTML = `
-      <div class="gallery__stage" tabindex="0" role="region" aria-roledescription="carosello" aria-label="Galleria ${m.name}">
+      <div class="gallery__stage" tabindex="0" role="region" aria-roledescription="${T.carousel}" aria-label="${T.gallery} ${m.name}">
         <div class="gallery__track">
           ${imgs.map((im, i) => `
-            <div class="gallery__slide${i === 0 ? ' is-current' : ''}" role="group" aria-roledescription="immagine" aria-label="${i + 1} di ${imgs.length}">
+            <div class="gallery__slide${i === 0 ? ' is-current' : ''}" role="group" aria-roledescription="${T.image}" aria-label="${i + 1} ${T.of} ${imgs.length}">
               <img src="${im.src}" alt="${m.name}, ${cname}: ${im.label.toLowerCase()}" ${i ? 'loading="lazy"' : ''} draggable="false">
             </div>`).join('')}
         </div>
-        <button class="gallery__arrow gallery__arrow--prev" aria-label="Immagine precedente">${ARROW_L}</button>
-        <button class="gallery__arrow gallery__arrow--next" aria-label="Immagine successiva">${ARROW_R}</button>
+        <button class="gallery__arrow gallery__arrow--prev" aria-label="${T.prevImage}">${ARROW_L}</button>
+        <button class="gallery__arrow gallery__arrow--next" aria-label="${T.nextImage}">${ARROW_R}</button>
         <span class="gallery__caption">${imgs[0].label}</span>
         <span class="gallery__count">1 / ${imgs.length}</span>
       </div>
-      <div class="gallery__dots" role="tablist" aria-label="Seleziona immagine">
+      <div class="gallery__dots" role="tablist" aria-label="${T.pickImage}">
         ${imgs.map((im, i) => `<button role="tab" aria-label="${im.label}" aria-selected="${i === 0}" class="${i === 0 ? 'is-active' : ''}"></button>`).join('')}
       </div>
       <div class="gallery__thumbs">
-        ${imgs.map((im, i) => `<button aria-label="Mostra: ${im.label}" class="${i === 0 ? 'is-active' : ''}"><img src="${im.src}" alt="" loading="lazy"></button>`).join('')}
+        ${imgs.map((im, i) => `<button aria-label="${T.show}: ${im.label}" class="${i === 0 ? 'is-active' : ''}"><img src="${im.src}" alt="" loading="lazy"></button>`).join('')}
       </div>`;
     this.track = $('.gallery__track', this.root);
     this.stage = $('.gallery__stage', this.root);
@@ -344,16 +390,16 @@ function renderCatalog() {
         <h3 class="model__name">${m.name}</h3>
         <p class="model__desc">${m.desc}</p>
 
-        <button class="model__blend" data-open-blend="${m.id}" aria-label="Scheda tecnica della mischia: ${m.composition}">
+        <button class="model__blend" data-open-blend="${m.id}" aria-label="${T.blendSheet}: ${m.composition}">
           ${blendBar(BLENDS[m.id].parts)}
           <span>${m.composition}</span>
         </button>
 
-        <p class="model__price">${eur(m.price)}<small>IVA inclusa</small></p>
+        <p class="model__price">${eur(m.price)}<small>${T.vat}</small></p>
 
         <div class="swatches">
-          <p class="swatches__label">Colore <strong data-color-name>${colorName(m.colors[0])}</strong></p>
-          <div class="swatches__list" role="radiogroup" aria-label="Colore — ${m.name}">
+          <p class="swatches__label">${T.color} <strong data-color-name>${colorName(m.colors[0])}</strong></p>
+          <div class="swatches__list" role="radiogroup" aria-label="${T.color} — ${m.name}">
             ${m.colors.map((c, i) => `
               <button class="swatch" role="radio" aria-checked="${i === 0}" aria-label="${colorName(c)}" data-color="${c}" title="${colorName(c)}">
                 <span style="background:${Plates.COLORS[c].base}"></span>
@@ -362,15 +408,15 @@ function renderCatalog() {
         </div>
 
         <div class="fit">
-          <p class="fit__title">Taglia</p>
-          <div class="fit__row" role="radiogroup" aria-label="Taglia — ${m.name}">
+          <p class="fit__title">${T.size}</p>
+          <div class="fit__row" role="radiogroup" aria-label="${T.size} — ${m.name}">
             ${SIZES.map((s) => `<button class="size" role="radio" aria-checked="false" data-size="${s}">${s}</button>`).join('')}
           </div>
           ${sizeTable(m)}
         </div>
 
         <div class="model__cta">
-          <button class="btn btn--solid" data-add="${m.id}">Aggiungi al guardaroba</button>
+          <button class="btn btn--solid" data-add="${m.id}">${T.addToWardrobe}</button>
           <p class="model__msg" role="status"></p>
         </div>
 
@@ -414,15 +460,15 @@ function renderCatalog() {
     $('[data-add]', article).addEventListener('click', () => {
       const size = article.dataset.size;
       if (!size) {
-        msg.textContent = 'Scegliete prima una taglia.';
+        msg.textContent = T.pickSizeFirst;
         msg.classList.add('is-hint');
         return;
       }
       const added = Wardrobe.add({ model: m.id, color: article.dataset.color, size });
       msg.classList.remove('is-hint');
       msg.innerHTML = added
-        ? 'Aggiunto al vostro guardaroba. <button class="link-inline" data-open-wardrobe>Vedere il guardaroba</button>'
-        : 'Questo capo è già nel vostro guardaroba. <button class="link-inline" data-open-wardrobe>Vedere il guardaroba</button>';
+        ? `${T.added} <button class="link-inline" data-open-wardrobe>${T.seeWardrobe}</button>`
+        : `${T.already} <button class="link-inline" data-open-wardrobe>${T.seeWardrobe}</button>`;
     });
   });
 
@@ -462,7 +508,7 @@ const Wardrobe = (() => {
     $('#wardrobeBtn').classList.toggle('has-items', items.length > 0);
     const list = $('#wardrobeList'), foot = $('#wardrobeFoot');
     if (!items.length) {
-      list.innerHTML = `<div class="drawer__empty"><svg><use href="#mark-b"/></svg><p>Il vostro guardaroba è ancora vuoto.</p><a href="#collezione" class="link-line" data-close-wardrobe>Scoprire la collezione</a></div>`;
+      list.innerHTML = `<div class="drawer__empty"><svg><use href="#mark-b"/></svg><p>${T.wardrobeEmpty}</p><a href="#collezione" class="link-line" data-close-wardrobe>${T.discover}</a></div>`;
       foot.innerHTML = '';
       return;
     }
@@ -473,24 +519,24 @@ const Wardrobe = (() => {
           <img src="${(m.foto[it.color] && m.foto[it.color][0]) || Plates.url(m.id, it.color, 'front')}" alt="">
           <div class="witem__body">
             <h3>${m.name}</h3>
-            <p>${colorName(it.color)} · Taglia ${it.size}</p>
+            <p>${colorName(it.color)} · ${T.size} ${it.size}</p>
             <p class="witem__price">${eur(m.price)}</p>
           </div>
-          <button class="witem__remove" data-remove="${keyOf(it)}" aria-label="Togliere ${m.name} dal guardaroba">Togliere</button>
+          <button class="witem__remove" data-remove="${keyOf(it)}" aria-label="${T.removeLabel(m.name)}">${T.remove}</button>
         </article>`;
     }).join('');
     const total = items.reduce((s, it) => s + byId(it.model).price, 0);
     foot.innerHTML = `
-      <p class="drawer__total"><span>Valore complessivo</span>${eur(total)}</p>
-      <button class="btn btn--solid btn--wide" id="wardrobeConsult">Proseguire con una consulenza privata</button>
-      <p class="drawer__note">Il guardaroba conserva la vostra selezione su questo dispositivo. Ogni capo viene confermato personalmente dall'atelier, insieme a taglia, colore e tempi di consegna.</p>`;
+      <p class="drawer__total"><span>${T.total}</span>${eur(total)}</p>
+      <button class="btn btn--solid btn--wide" id="wardrobeConsult">${T.continueConsult}</button>
+      <p class="drawer__note">${T.wardrobeNote}</p>`;
     $('#wardrobeConsult').addEventListener('click', () => {
       prefillConsult({
         model: `${items[0].model}|${items[0].color}`,
-        tipo: 'Scelta del modello e della mischia',
-        message: 'Capi nel mio guardaroba:\n' + items.map((it) => {
+        tipo: 0,
+        message: T.wardrobeMsg + '\n' + items.map((it) => {
           const m = byId(it.model);
-          return `— ${m.name}, ${colorName(it.color)}, taglia ${it.size}`;
+          return `— ${m.name}, ${colorName(it.color)}, ${T.sizeLower} ${it.size}`;
         }).join('\n'),
       });
       close();
@@ -569,15 +615,15 @@ function fiberPanel(key) {
       <div class="xpanel__head">
         <svg viewBox="0 0 100 100" class="xsection" aria-hidden="true">${SECTIONS[key]}</svg>
         <div>
-          <p class="eyebrow">Scheda tecnica della fibra</p>
+          <p class="eyebrow">${T.fiberSheet}</p>
           <h3>${f.name}</h3>
           <p class="xpanel__origin">${f.origin}</p>
         </div>
       </div>
       <dl class="xstats">${f.stats.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       ${f.text.map((t) => `<p>${t}</p>`).join('')}
-      <p class="xpanel__role"><span>Ruolo nella mischia</span>${f.role}</p>
-      <p class="xpanel__used"><span>Nella collezione</span>${used.join(' · ')}</p>
+      <p class="xpanel__role"><span>${T.roleInBlend}</span>${f.role}</p>
+      <p class="xpanel__used"><span>${T.inCollection}</span>${used.join(' · ')}</p>
     </div>`;
 }
 
@@ -585,15 +631,15 @@ function blendPanel(id) {
   const m = byId(id), b = BLENDS[id];
   return `
     <div class="xpanel">
-      <p class="eyebrow">Scheda tecnica della mischia</p>
+      <p class="eyebrow">${T.blendSheet}</p>
       <h3>${m.name}</h3>
       ${blendBar(b.parts, 'mixbar--large')}
       <ul class="xlegend">${b.parts.map(([k, p]) => `
         <li><span class="xtab__sw" style="background:${FIBERS[k].color}"></span><strong>${p}%</strong> ${FIBERS[k].name}<em>${FIBERS[k].role}</em></li>`).join('')}
       </ul>
-      <h4 class="xpanel__why">Perché questa proporzione</h4>
+      <h4 class="xpanel__why">${T.whyProportion}</h4>
       ${b.why.map((t) => `<p>${t}</p>`).join('')}
-      <p class="xpanel__used"><span>Composizione in etichetta</span>${m.composition}</p>
+      <p class="xpanel__used"><span>${T.labelComposition}</span>${m.composition}</p>
     </div>`;
 }
 
@@ -634,20 +680,20 @@ function prefillConsult({ model, tipo, message }) {
   const form = $('#consultForm');
   if (form.hidden) { form.hidden = false; $('#consultConfirm').hidden = true; }
   if (model) $('#formModel').value = model;
-  if (tipo) $$('input[name="tipo"]', form).forEach((r) => { r.checked = r.value === tipo; });
+  if (tipo != null) $$('input[name="tipo"]', form).forEach((r, i) => { r.checked = i === tipo; });
   if (message) $('#formMessage').value = message;
 }
 
 function setupConsult() {
   const sel = $('#formModel');
-  sel.innerHTML = '<option value="">Da scegliere insieme</option>' + COLLECTION.map((m) =>
+  sel.innerHTML = `<option value="">${T.chooseTogether}</option>` + COLLECTION.map((m) =>
     `<optgroup label="${m.name}">${m.colors.map((c) => `<option value="${m.id}|${c}">${m.name} — ${colorName(c)}</option>`).join('')}</optgroup>`
   ).join('');
 
   const form = $('#consultForm'), msg = $('#formMsg'), confirm = $('#consultConfirm');
   const luogo = $('#luogoField');
   $$('input[name="modo"]', form).forEach((r) => r.addEventListener('change', () => {
-    luogo.classList.toggle('is-hidden', form.modo.value !== 'In presenza');
+    luogo.classList.toggle('is-hidden', !form.modo[0].checked);
   }));
 
   form.addEventListener('submit', async (e) => {
@@ -660,34 +706,34 @@ function setupConsult() {
       f.closest('.field').classList.toggle('is-invalid', !valid);
       if (!valid) ok = false;
     });
-    if (!ok) { msg.textContent = 'Vi preghiamo di indicare il vostro nome e un indirizzo email o un numero di telefono validi.'; return; }
+    if (!ok) { msg.textContent = T.invalid; return; }
 
     const data = Object.fromEntries(new FormData(form));
     if (FORM_ENDPOINT) {
-      msg.textContent = 'Invio in corso…';
+      msg.textContent = T.sending;
       try {
         const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(res.status);
       } catch {
-        msg.textContent = 'Non è stato possibile inviare la richiesta. Vi preghiamo di scriverci a atelier@buccioli.it.';
+        msg.textContent = T.sendError;
         return;
       }
     }
 
     const first = esc(data.nome.trim().split(/\s+/)[0]);
-    const video = data.modo === 'Video-appuntamento';
-    const where = video ? 'la video-consulenza privata' : (data.luogo === 'Presso il cliente' ? 'l\'incontro presso di voi' : 'la vostra visita in atelier, in Umbria');
-    const modelTxt = data.modello ? ` Prepareremo per l'occasione ${esc(sel.options[sel.selectedIndex].text)}, con i campioni di filato delle tre mischie.` : ' Prepareremo per l\'occasione i campioni di filato delle tre mischie.';
+    const video = form.modo[1].checked;
+    const where = video ? T.whereVideo : (form.luogo.selectedIndex === 1 ? T.whereClient : T.whereAtelier);
+    const modelTxt = data.modello ? T.prepModel(esc(sel.options[sel.selectedIndex].text)) : T.prepNone;
 
     form.hidden = true;
     confirm.hidden = false;
     confirm.innerHTML = `
       <svg class="confirm__mark"><use href="#mark-b"/></svg>
-      <p class="eyebrow">Richiesta ricevuta</p>
-      <h3>Grazie, ${first}.</h3>
-      <p>La vostra richiesta, <em>${esc(data.tipo.toLowerCase())}</em>, è stata affidata personalmente all'atelier. Vi contatteremo entro due giorni lavorativi per concordare ${where}, nel momento a voi più comodo.${modelTxt}</p>
-      <p class="confirm__sign">Con i nostri saluti,<br>— Buccioli, Umbria</p>
-      <button type="button" class="link-line link-line--quiet" id="consultAgain">Inviare un'altra richiesta</button>`;
+      <p class="eyebrow">${T.received}</p>
+      <h3>${T.thanks(first)}</h3>
+      <p>${T.confirmText(esc(data.tipo.toLowerCase()), where, modelTxt)}</p>
+      <p class="confirm__sign">${T.sign}</p>
+      <button type="button" class="link-line link-line--quiet" id="consultAgain">${T.another}</button>`;
     confirm.focus();
     $('#consultAgain').addEventListener('click', () => {
       form.reset(); luogo.classList.remove('is-hidden');
@@ -708,7 +754,7 @@ function setupChrome() {
   const burger = $('#burger'), nav = $('#nav');
   const toggle = (open) => {
     burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    burger.setAttribute('aria-label', open ? T.closeMenu : T.openMenu);
     nav.classList.toggle('is-open', open);
     header.classList.toggle('menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
@@ -716,6 +762,10 @@ function setupChrome() {
   burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
   $$('a', nav).forEach((a) => a.addEventListener('click', () => toggle(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+
+  $$('[data-lang-switch]').forEach((a) => a.addEventListener('click', () => {
+    if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash;
+  }));
 
   const links = $$('.nav a[href^="#"]');
   const sections = links.map((a) => $(a.getAttribute('href'))).filter(Boolean);
